@@ -1,0 +1,21 @@
+{
+  "name": "Arzuv 2027",
+  "short_name": "Arzuv 2027",
+  "description": "2027 Yeni Yıl sürprizi ve özel mektup",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#070a18",
+  "theme_color": "#151435",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

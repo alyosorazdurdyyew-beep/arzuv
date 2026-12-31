@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Arzuv 2027 • Sana Özel Yeni Yıl Sürprizi</title>
+  <meta name="theme-color" content="#151435" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <style>
+    :root {
+      --bg1: #070a18;
+      --bg2: #151435;
+      --gold: #ffd166;
+      --rose: #ff8fab;
+      --rose-deep: #f43f5e;
+      --cream: #fff8f0;
+      --muted: #cbd5e1;
+      --glass: rgba(18, 20, 46, 0.68);
+      --border: rgba(255, 215, 145, 0.30);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 20%, #2a1c47 0%, var(--bg2) 44%, var(--bg1) 100%);
+      color: var(--cream);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    canvas#fx {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+      z-index: 30;
+    }
+
+    .chip-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: rgba(255, 248, 240, 0.92);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 62vw;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stage {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 56px 16px 20px;
+    }
+
+    .card {
+      width: min(94vw, 405px);
+      max-height: calc(100vh - 76px);
+      overflow-y: auto;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 26px 22px 24px;
+      text-align: center;
+      backdrop-filter: blur(15px);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.52), 0 0 42px rgba(255, 143, 171, 0.10);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease;
+    }
+
+    .card.hidden {
+      opacity: 0;
+      transform: translateY(18px) scale(0.95);
+      pointer-events: none;
+      position: absolute;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(255, 209, 102, 0.12);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 22.5px;
+      line-height: 1.24;
+      font-weight: 800;
+      margin-bottom: 10px;
+      letter-spacing: -0.015em;
+    }
+
+    h2 {
+      font-size: 19px;
+      line-height: 1.28;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .gold { color: var(--gold); }
+    .rose { color: var(--rose); }
+
+    p.msg {
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: #e8eef7;
+      margin-bottom: 18px;
+    }
+
+    .btn-col {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 15px;
+      border: none;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, opacity 0.2s ease;
+    }
+    .btn:active { transform: scale(0.96); }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #ffd166, #ff8fab);
+      color: #16142a;
+      box-shadow: 0 10px 26px rgba(255, 165, 145, 0.3);
+    }
+
+    .btn-soft {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--cream);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* -------- PASSWORD SCREEN -------- */
+    .lock-icon {
+      font-size: 38px;
+      margin-bottom: 8px;
+      display: inline-block;
+      animation: floatY 2.8s ease-in-out infinite;
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: 14px 0 8px;
+    }
+
+    .pin-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 209, 102, 0.5);
+      background: transparent;
+      transition: all 0.2s ease;
+    }
+
+    .pin-dot.filled {
+      background: var(--rose);
+      border-color: var(--rose);
+      transform: scale(1.18);
+      box-shadow: 0 0 14px rgba(255, 143, 171, 0.75);
+    }
+
+    .shake {
+      animation: shakeX 0.38s ease;
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-9px); }
+      40% { transform: translateX(9px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .hint-text {
+      font-size: 12.5px;
+      color: var(--gold);
+      min-height: 20px;
+      margin-bottom: 12px;
+      opacity: 0.92;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      max-width: 260px;
+      margin: 0 auto 12px;
+    }
+
+    .key {
+      height: 48px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 19px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .key:active {
+      transform: scale(0.92);
+      background: rgba(255, 143, 171, 0.28);
+    }
+
+    .key.sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* -------- MEMORY GAME (4 pairs = 8 cards) -------- */
+    .game-status {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .mem-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      margin: 8px 0 16px;
+      perspective: 700px;
+    }
+
+    .mem-card {
+      aspect-ratio: 3 / 4;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .mem-card.flipped, .mem-card.matched {
+      transform: rotateY(180deg);
+    }
+
+    .mem-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      border: 1px solid rgba(255, 220, 150, 0.28);
+    }
+
+    .mem-front {
+      background: linear-gradient(145deg, rgba(255, 209, 102, 0.18), rgba(255, 143, 171, 0.14));
+      color: var(--gold);
+      font-size: 20px;
+    }
+
+    .mem-back {
+      background: linear-gradient(145deg, rgba(255, 143, 171, 0.26), rgba(34, 28, 72, 0.92));
+      transform: rotateY(180deg);
+      box-shadow: 0 0 18px rgba(255, 143, 171, 0.22);
+    }
+
+    .mem-card.matched .mem-back {
+      border-color: rgba(255, 209, 102, 0.78);
+      box-shadow: 0 0 22px rgba(255, 209, 102, 0.35);
+    }
+
+    /* -------- MUSIC SELECTION -------- */
+    .music-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin: 14px 0 18px;
+      text-align: left;
+    }
+
+    .song-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      padding: 12px 13px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .song-card.selected {
+      background: rgba(255, 143, 171, 0.14);
+      border-color: rgba(255, 209, 102, 0.72);
+      box-shadow: 0 0 24px rgba(255, 143, 171, 0.22);
+    }
+
+    .song-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .vinyl {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: radial-gradient(circle, #ff8fab 0 18%, #1e1b33 19% 35%, #0c0d18 36% 100%);
+      border: 2px solid rgba(255, 209, 102, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+
+    .song-card.selected .vinyl {
+      animation: spin 3.2s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .song-info { flex: 1; min-width: 0; }
+    .song-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .song-artist {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .eq {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 18px;
+    }
+    .eq span {
+      width: 3px;
+      height: 6px;
+      border-radius: 2px;
+      background: var(--gold);
+    }
+    .song-card.selected .eq span:nth-child(1) { animation: eq 0.6s ease-in-out infinite alternate; }
+    .song-card.selected .eq span:nth-child(2) { animation: eq 0.45s 0.12s ease-in-out infinite alternate; }
+    .song-card.selected .eq span:nth-child(3) { animation: eq 0.7s 0.2s ease-in-out infinite alternate; }
+    @keyframes eq { from { height: 5px; } to { height: 18px; } }
+
+    .song-file-row {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .file-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px dashed rgba(255, 209, 102, 0.45);
+      color: var(--gold);
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+
+    /* -------- LETTER ELEMENTS -------- */
+    .envelope-wrap {
+      width: 96px;
+      height: 70px;
+      margin: 8px auto 18px;
+      position: relative;
+      animation: floatY 3s ease-in-out infinite;
+    }
+    .env-body {
+      width: 100%; height: 100%;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #fff1d6, #f4c98c);
+      box-shadow: 0 12px 30px rgba(255, 209, 102, 0.28);
+      position: relative;
+      overflow: hidden;
+    }
+    .env-flap {
+      position: absolute; top: 0; left: 0;
+      border-left: 48px solid transparent;
+      border-right: 48px solid transparent;
+      border-top: 38px solid #e7b570;
+    }
+    .env-seal {
+      position: absolute; top: 24px; left: 50%;
+      transform: translateX(-50%);
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ff9eb5, #d6336c);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 12px;
+    }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .dot {
+      width: 7px; height: 7px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.24);
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+    .dot.active { width: 22px; background: var(--gold); }
+
+    .spark-heart {
+      font-size: 50px;
+      margin: 4px auto 12px;
+      display: inline-block;
+      animation: beat 1.2s ease-in-out infinite;
+      filter: drop-shadow(0 0 18px rgba(255, 143, 171, 0.65));
+    }
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      20% { transform: scale(1.18); }
+      35% { transform: scale(1.04); }
+      50% { transform: scale(1.13); }
+    }
+
+    .signature {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .note-soft {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--rose);
+      min-height: 18px;
+      line-height: 1.45;
+    }
+
+    .value-list {
+      text-align: left;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 209, 102, 0.2);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #f1f5f9;
+    }
+
+    /* Customize modal */
+    .modal-bg {
+      position: fixed; inset: 0;
+      background: rgba(4, 6, 14, 0.76);
+      backdrop-filter: blur(8px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: min(92vw, 360px);
+      background: #121530;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+    }
+    .modal h3 { color: var(--gold); font-size: 16px; margin-bottom: 10px; }
+    .modal label { display: block; font-size: 12px; color: var(--muted); margin: 9px 0 4px; }
+    .modal input, .modal textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 9px 11px;
+      color: #fff;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .modal textarea { min-height: 74px; resize: vertical; }
+    .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
+
+    /* -------- STEP 8: FULLSCREEN SPIDER LILY HEART -------- */
+    #heartStage {
+      position: fixed;
+      inset: 0;
+      background: #020204;
+      z-index: 45;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 20px 18px 34px;
+    }
+    #heartStage.open { display: flex; }
+    #lilyCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .heart-overlay {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      width: 100%;
+      max-width: 360px;
+      pointer-events: none;
+    }
+    .heart-quote {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: rgba(255, 244, 248, 0.92);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+      margin-bottom: 14px;
+    }
+    .heart-quote .blue-hl { color: #7cc4ff; font-weight: 700; }
+    .heart-quote .red-hl { color: #ff8fab; font-weight: 700; }
+    .heart-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      pointer-events: auto;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fx"></canvas>
+
+  <div class="topbar">
+    <button class="chip-btn" id="installPwaBtn" style="display:none;">⬇ Uygulama İndir</button>
+    <div id="miniPlayer" style="display:none;align-items:center;gap:6px;">
+      <button class="chip-btn" id="btnTogglePlay">♫ Müzik</button>
+      <button class="chip-btn" id="btnSwitchSong" title="Diğer şarkıya geç">⇄</button>
+    </div>
+  </div>
+
+  <!-- Hidden file pickers so user can select MP3s straight from phone if desired -->
+  <input type="file" id="pickSmile" accept="audio/*" hidden />
+  <input type="file" id="pickPerfect" accept="audio/*" hidden />
+  <audio id="audioPlayer"></audio>
+
+  <main class="stage">
+    <!-- STEP 0: PASSWORD SCREEN (1404) -->
+    <section class="card" data-step="0" id="pinCard">
+      <div class="badge">✨ Özel Yeni Yıl Sürprizi ✨</div>
+      <div class="lock-icon">🔒</div>
+      <h1>Bu sürpriz sadece<br /><span class="rose">sana özel</span></h1>
+      <p class="msg" style="margin-bottom:8px;">İçeri girmek için şifreyi gir güzelim.</p>
+
+      <div class="pin-dots" id="pinDots">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+      <div class="hint-text" id="hintText">İpucu: doğum günün 🎂</div>
+
+      <div class="keypad" id="keypad">
+        <button class="key" data-k="1">1</button>
+        <button class="key" data-k="2">2</button>
+        <button class="key" data-k="3">3</button>
+        <button class="key" data-k="4">4</button>
+        <button class="key" data-k="5">5</button>
+        <button class="key" data-k="6">6</button>
+        <button class="key" data-k="7">7</button>
+        <button class="key" data-k="8">8</button>
+        <button class="key" data-k="9">9</button>
+        <button class="key sub" id="clearKey">Sil</button>
+        <button class="key" data-k="0">0</button>
+        <button class="key sub" id="backKey">⌫</button>
+      </div>
+    </section>
+
+    <!-- STEP 1: LOVE & NEW YEAR MEMORY PUZZLE -->
+    <section class="card hidden" data-step="1">
+      <div class="badge">🎄 Küçük Bir Oyun</div>
+      <h1>Yeni Yıl <span class="gold">Aşk Hafızası</span></h1>
+      <p class="msg" style="margin-bottom:6px;">Tüm çiftleri eşleştir, mektubunun kilidini açalım.</p>
+      <div class="game-status" id="gameStatus">Eşleşen: 0 / 4</div>
+      <div class="mem-grid" id="memGrid"></div>
+      <div class="btn-col">
+        <button class="btn btn-primary" id="afterGameBtn" style="display:none;">Harikasın! Devam Et →</button>
+        <button class="btn btn-soft" id="skipGameBtn" style="font-size:12px;">Oyunu atla ve devam et</button>
+        <button class="btn btn-soft" data-next="0" style="font-size:12px;">← Geri (Şifre)</button>
+      </div>
+    </section>
+
+    <!-- STEP 2: MUSIC SELECTION -->
+    <section class="card hidden" data-step="2">
+      <div class="badge">♫ Müzik Seçimi</div>
+      <h1 style="font-size:20px;margin-bottom:6px;"><span class="gold">Dinlememin sebebi sen olan müzikler:</span></h1>
+      <p class="msg" style="font-size:13px;margin-bottom:10px;">Mektubunu okurken hangisinin çalmasını istersin?</p>
+
+      <div class="music-list">
+        <div class="song-card" id="songSmile" data-song="smile">
+          <div class="song-top">
+            <div class="vinyl">♪</div>
+            <div class="song-info">
+              <div class="song-title">Die With A Smile</div>
+              <div class="song-artist">Bruno Mars &amp; Lady Gaga</div>
+            </div>
+            <div class="eq"><span></span><span></span><span></span></div>
+          </div>
+          <div class="song-file-row">
+            <span id="statusSmile">Bruno Mars & Lady Gaga</span>
+            <span class="file-pill" style="border-style:solid;pointer-events:none;">Hazır ♪</span>
+          </div>
+        </div>
+
+        <div class="song-card" id="songPerfect" data-song="perfect">
+          <div class="song-top">
+            <div class="vinyl">♪</div>
+            <div class="song-info">
+              <div class="song-title">Perfect</div>
+              <div class="song-artist">Ed Sheeran</div>
+            </div>
+            <div class="eq"><span></span><span></span><span></span></div>
+          </div>
+          <div class="song-file-row">
+            <span id="statusPerfect">Ed Sheeran</span>
+            <span class="file-pill" style="border-style:solid;pointer-events:none;">Hazır ♪</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-soft" id="musicNote" style="color:var(--gold);margin-bottom:10px;min-height:16px;"></div>
+
+      <div class="btn-col">
+        <button class="btn btn-primary" data-next="3">Mektubuna Geç →</button>
+        <button class="btn btn-soft" id="btnSwitchInCard">⇄ Diğer Şarkıya Geç</button>
+        <button class="btn btn-soft" data-next="1">← Geri (Oyun)</button>
+      </div>
+    </section>
+
+    <!-- STEP 3: ENVELOPE INTRO -->
+    <section class="card hidden" data-step="3">
+      <div class="badge">✨ Yeni Yıl 2027 ✨</div>
+      <div class="envelope-wrap">
+        <div class="env-body">
+          <div class="env-flap"></div>
+          <div class="env-seal">♥</div>
+        </div>
+      </div>
+      <h1><span class="gold" id="coverName">Arzuv</span>,<br />sana küçük bir mektubum var</h1>
+      <p class="msg">Yeni yıla girmeden önce senin benim için ne kadar değerli olduğunu bilmeni istedim.</p>
+      <div class="btn-col">
+        <button class="btn btn-primary" data-next="4">Mektubu Aç ✨</button>
+        <button class="btn btn-soft" data-next="2">← Geri (Müzik)</button>
+      </div>
+    </section>
+
+    <!-- STEP 4: NEW YEAR WISH -->
+    <section class="card hidden" data-step="4">
+      <div class="badge">01 • Yeni Yıl Dileği</div>
+      <div class="dots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span></div>
+      <h1>Yeni yılda <span class="gold">aklımdaki ilk şey</span> yine sensin</h1>
+      <p class="msg">2026 ne kadar karmaşık olursa olsun, bana kalan en güzel şey hep sendin. Yeni yıl sana huzur, sağlık ve o dünyamı aydınlatan gülüşünü hiç eksiltmeden getirsin.</p>
+      <div class="btn-col">
+        <button class="btn btn-primary" data-next="5">Esas Mektuba Geç →</button>
+        <button class="btn btn-soft" data-next="3">← Geri</button>
+      </div>
+    </section>
+
+    <!-- STEP 5: SINCERE APOLOGY -->
+    <section class="card hidden" data-step="5">
+      <div class="badge">02 • Esas Mektubum</div>
+      <div class="dots"><span class="dot"></span><span class="dot active"></span><span class="dot"></span></div>
+      <h1>Täze ýylyň bilen<br /><span class="rose">Goňur gözlüm 🌹</span></h1>
+      <p class="msg" id="apologyText">Arzuv nähili gowmy 🌹-üm. Täze ýylyň bilen, gutly bolsun, 2027- nji yyl 2026-njy yyldan haaas gowy bolsun. Arzuwlaryň hasyl bolýan ýyly bolsun, olimpiyadalardan 1-njy yer almak nesip etsin, arzuwlandaky baylyga yetmek nesip etsin, saglyk-agzybirlik bolsun. Taze ýylyň düşümli ýyl bolsun, geçen ýyl bir sebap göwnüne degip menden oykelan bolsan Bagysla menden narazy bolma, täze ýyl güni öykeli bolma(hacan yazasyn gelse yazay ozun). Garaz Täze ýylyň bilen Goňur gözlüm...🌹🎄</p>
+      <div class="value-list">
+        ✦ Gülüşün en kötü günümü bile güzelleştiriyor.<br />
+        ✦ Sesin bana hep evim gibi hissettiriyor.<br />
+        ✦ Senin yerin benim kalbimde hiçbir şeyle dolmuyor.
+      </div>
+      <div class="btn-col">
+        <button class="btn btn-primary" data-next="6">Son Bir Soru →</button>
+        <button class="btn btn-soft" data-next="4">← Geri</button>
+      </div>
+    </section>
+
+    <!-- STEP 6: QUESTION -->
+    <section class="card hidden" data-step="6">
+      <div class="badge">03 • 2027'ye Birlikte</div>
+      <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot active"></span></div>
+      <div class="spark-heart">💖</div>
+      <h1>2027'ye <span class="gold">barışmış</span> ve<br />sevgi dolu bir kalple girelim mi?</h1>
+      <p class="msg">Eski kırgınlıkları bu yılda bırakıp, yeni yılda birbirimize daha çok değer verdiğimiz anılar biriktirmek istiyorum.</p>
+      <div class="signature" id="sigText">— Tüm kalbimle</div>
+      <div class="btn-col">
+        <button class="btn btn-primary" id="yesBtn">Evet, yeni yıl bizim olsun ✨</button>
+        <button class="btn btn-soft" id="thinkBtn">Biraz daha zamana ihtiyacım var</button>
+        <button class="btn btn-soft" data-next="5">← Geri (Mektup)</button>
+      </div>
+      <div class="note-soft" id="thinkNote"></div>
+    </section>
+
+    <!-- STEP 7: GRAND FINALE -->
+    <section class="card hidden" data-step="7">
+      <div class="badge">🎆 Mutlu Yıllar 2027 🎆</div>
+      <div class="spark-heart">🥰</div>
+      <h1>İyi ki varsın <span class="gold" id="finalName">Arzuv</span>!</h1>
+      <p class="msg">Eğer bu sürpriz yüzünde küçücük bir tebessüm bile oluşturduysa benim yeni yılım şimdiden çok güzel başladı demektir. Seni çok seviyorum, iyi ki hayatımdasın.</p>
+      <div class="signature" id="finalSig">— Yeni yılda hep yanında</div>
+      <div class="btn-col">
+        <button class="btn btn-primary" id="openHeartBtn">Kalbimde Ne Var? Gör 🌹💙</button>
+        <button class="btn btn-soft" id="boomBtn">Havai Fişekleri Patlat 🎆</button>
+        <button class="btn btn-soft" data-next="3">Mektubu Tekrar Oku</button>
+        <button class="btn btn-soft" data-next="6">← Geri</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full-screen Spider Lily Heart Scene -->
+  <div id="heartStage">
+    <canvas id="lilyCanvas"></canvas>
+    <div class="heart-overlay">
+      <div class="heart-quote">
+        Kalbimde <span class="red-hl">ne var</span> diye baktım...<br />
+        Atmasının tek sebebi <span class="blue-hl">sensin, Arzuv.</span> 🌹💙
+      </div>
+      <div class="heart-actions">
+        <button class="chip-btn" id="closeHeartBtn">← Geri</button>
+        <button class="chip-btn" id="toggleHeartZoom">Zoom: Açık</button>
+      </div>
+    </div>
+  </div>
+
+  </div>
+
+  <script>
+    (function () {
+      // --- Hızlı düzenleme ayarları ---
+      const SECRET_PIN = "1404";
+      const STORAGE_KEY = "yeni_yil_mektup_arzuv_v1";
+      let CONFIG = {
+        herName: "Arzuv",
+        myName: "",
+        apology: 'Arzuv nähili gowmy 🌹-üm. Täze ýylyň bilen, gutly bolsun, 2027- nji yyl 2026-njy yyldan haaas gowy bolsun. Arzuwlaryň hasyl bolýan ýyly bolsun, olimpiyadalardan 1-njy yer almak nesip etsin, arzuwlandaky baylyga yetmek nesip etsin, saglyk-agzybirlik bolsun. Taze ýylyň düşümli ýyl bolsun, geçen ýyl bir sebap göwnüne degip menden oykelan bolsan Bagysla menden narazy bolma, täze ýyl güni öykeli bolma(hacan yazasyn gelse yazay ozun). Garaz Täze ýylyň bilen Goňur gözlüm...🌹🎄'
+      };
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          CONFIG = Object.assign(CONFIG, parsed);
+        }
+      } catch (e) {}
+
+      const cards = Array.from(document.querySelectorAll(".card"));
+      const coverName = document.getElementById("coverName");
+      const finalName = document.getElementById("finalName");
+      const apologyText = document.getElementById("apologyText");
+      const sigText = document.getElementById("sigText");
+      const finalSig = document.getElementById("finalSig");
+      const thinkNote = document.getElementById("thinkNote");
+      const miniPlayer = document.getElementById("miniPlayer");
+      const btnTogglePlay = document.getElementById("btnTogglePlay");
+      const btnSwitchSong = document.getElementById("btnSwitchSong");
+      const audioPlayer = document.getElementById("audioPlayer");
+
+      function applyConfig() {
+        coverName.textContent = CONFIG.herName || "Güzelim";
+        finalName.textContent = CONFIG.herName || "Güzelim";
+        apologyText.textContent = CONFIG.apology;
+        sigText.textContent = CONFIG.myName ? `— ${CONFIG.myName}` : "— Tüm kalbimle";
+        finalSig.textContent = CONFIG.myName ? `— ${CONFIG.myName}, yeni yılda hep yanında` : "— Yeni yılda hep yanında";
+      }
+      applyConfig();
+
+      // Soft Web Audio chime fallback
+      let audioCtx = null;
+      function chime(freq = 660, dur = 0.25) {
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + dur);
+        } catch (e) {}
+      }
+
+      function showStep(n) {
+        cards.forEach((c) => c.classList.toggle("hidden", Number(c.dataset.step) !== n));
+        chime(480 + n * 55, 0.26);
+        if (n === 1) initGame();
+        if (n === 7) launchFinale();
+      }
+
+      document.querySelectorAll("[data-next]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = Number(btn.dataset.next);
+          if (target === 3) thinkNote.textContent = "";
+          showStep(target);
+          spawnFirework(W * (0.2 + Math.random() * 0.6), H * (0.16 + Math.random() * 0.24));
+        });
+      });
+
+      // -------- STEP 0: PASSWORD (1404) --------
+      let pin = "";
+      const pinDots = Array.from(document.querySelectorAll("#pinDots .pin-dot"));
+      const pinCard = document.getElementById("pinCard");
+      const hintText = document.getElementById("hintText");
+
+      function updatePinDots() {
+        pinDots.forEach((d, i) => d.classList.toggle("filled", i < pin.length));
+      }
+
+      document.querySelectorAll("#keypad [data-k]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (pin.length >= 4) return;
+          pin += btn.dataset.k;
+          updatePinDots();
+          chime(560 + pin.length * 65, 0.14);
+          if (pin.length === 4) {
+            if (pin === SECRET_PIN) {
+              hintText.textContent = "Doğru! Hoş geldin güzelim 💖";
+              spawnFirework(W * 0.5, H * 0.35);
+              spawnHeartBurst(14);
+              setTimeout(() => showStep(1), 520);
+            } else {
+              hintText.textContent = "Yanlış şifre. İpucu: doğum günün 🎂";
+              pinCard.classList.remove("shake");
+              void pinCard.offsetWidth;
+              pinCard.classList.add("shake");
+              chime(220, 0.28);
+              setTimeout(() => { pin = ""; updatePinDots(); }, 350);
+            }
+          }
+        });
+      });
+
+      document.getElementById("clearKey").addEventListener("click", () => {
+        pin = ""; updatePinDots();
+      });
+      document.getElementById("backKey").addEventListener("click", () => {
+        pin = pin.slice(0, -1); updatePinDots();
+      });
+
+      // -------- STEP 1: 4-PAIR MEMORY GAME --------
+      const memGrid = document.getElementById("memGrid");
+      const gameStatus = document.getElementById("gameStatus");
+      const afterGameBtn = document.getElementById("afterGameBtn");
+      const skipGameBtn = document.getElementById("skipGameBtn");
+      const icons = ["💖", "✨", "🎄", "🌹"];
+      let gameBuilt = false;
+      let flipped = [];
+      let matched = 0;
+      let lockBoard = false;
+
+      function initGame() {
+        if (gameBuilt) return;
+        gameBuilt = true;
+        matched = 0;
+        flipped = [];
+        lockBoard = false;
+        gameStatus.textContent = "Eşleşen: 0 / 4";
+        afterGameBtn.style.display = "none";
+        memGrid.innerHTML = "";
+        const deck = [...icons, ...icons].sort(() => Math.random() - 0.5);
+        deck.forEach((emo) => {
+          const el = document.createElement("div");
+          el.className = "mem-card";
+          el.dataset.icon = emo;
+          el.innerHTML = `<div class="mem-face mem-front">★</div><div class="mem-face mem-back">${emo}</div>`;
+          el.addEventListener("click", () => flipCard(el));
+          memGrid.appendChild(el);
+        });
+      }
+
+      function flipCard(card) {
+        if (lockBoard || card.classList.contains("flipped") || card.classList.contains("matched")) return;
+        card.classList.add("flipped");
+        chime(620, 0.12);
+        flipped.push(card);
+        if (flipped.length === 2) {
+          lockBoard = true;
+          const [a, b] = flipped;
+          if (a.dataset.icon === b.dataset.icon) {
+            a.classList.add("matched");
+            b.classList.add("matched");
+            matched++;
+            flipped = [];
+            lockBoard = false;
+            chime(880, 0.25);
+            spawnFirework(W * (0.25 + Math.random() * 0.5), H * 0.28);
+            gameStatus.textContent = matched === 4
+              ? "Tebrikler! 4 / 4 — Kalbimin kapısı açıldı 💖"
+              : `Eşleşen: ${matched} / 4`;
+            if (matched === 4) {
+              spawnHeartBurst(16);
+              afterGameBtn.style.display = "block";
+              skipGameBtn.style.display = "none";
+            }
+          } else {
+            setTimeout(() => {
+              a.classList.remove("flipped");
+              b.classList.remove("flipped");
+              flipped = [];
+              lockBoard = false;
+            }, 650);
+          }
+        }
+      }
+
+      afterGameBtn.addEventListener("click", () => showStep(2));
+      skipGameBtn.addEventListener("click", () => showStep(2));
+
+      // -------- STEP 2: MUSIC SELECTION --------
+      const songs = {
+        smile: {
+          title: "Die With A Smile",
+          defaultSrc: "die-with-a-smile.mp3",
+          customSrc: null,
+          card: document.getElementById("songSmile"),
+          status: document.getElementById("statusSmile"),
+          picker: document.getElementById("pickSmile")
+        },
+        perfect: {
+          title: "Perfect",
+          defaultSrc: "perfect.mp3",
+          customSrc: null,
+          card: document.getElementById("songPerfect"),
+          status: document.getElementById("statusPerfect"),
+          picker: document.getElementById("pickPerfect")
+        }
+      };
+      const musicNote = document.getElementById("musicNote");
+      let currentSongKey = null;
+
+      function selectAndPlay(key) {
+        currentSongKey = key;
+        Object.keys(songs).forEach((k) => songs[k].card.classList.toggle("selected", k === key));
+        const s = songs[key];
+        const src = s.customSrc || s.defaultSrc;
+        audioPlayer.src = src;
+        audioPlayer.volume = 0.85;
+        miniPlayer.style.display = "inline-flex";
+        btnTogglePlay.textContent = `❚❚ ${s.title}`;
+
+        audioPlayer.play().then(() => {
+          musicNote.textContent = `Çalıyor: ${s.title} ♪ (Bitince otomatik diğerine geçer)`;
+        }).catch(() => {
+          btnTogglePlay.textContent = `▶ ${s.title}`;
+          musicNote.textContent = `MP3 bulunamadıysa sağdaki "MP3 Seç" butonundan telefonundan seçebilirsin.`;
+        });
+        chime(740, 0.22);
+      }
+
+      function switchToOtherSong() {
+        const nextKey = currentSongKey === "smile" ? "perfect" : "smile";
+        selectAndPlay(nextKey);
+      }
+
+      // Auto-advance to the other song when one finishes
+      audioPlayer.addEventListener("ended", () => {
+        switchToOtherSong();
+      });
+
+      songs.smile.card.addEventListener("click", () => selectAndPlay("smile"));
+      songs.perfect.card.addEventListener("click", () => selectAndPlay("perfect"));
+      document.getElementById("btnSwitchInCard").addEventListener("click", () => switchToOtherSong());
+
+      document.getElementById("btnPickSmile")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        songs.smile.picker.click();
+      });
+      document.getElementById("btnPickPerfect")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        songs.perfect.picker.click();
+      });
+
+      ["smile", "perfect"].forEach((key) => {
+        songs[key].picker.addEventListener("change", (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          if (songs[key].customSrc) URL.revokeObjectURL(songs[key].customSrc);
+          songs[key].customSrc = URL.createObjectURL(file);
+          songs[key].status.textContent = `Seçildi: ${file.name}`;
+          selectAndPlay(key);
+        });
+      });
+
+      btnTogglePlay.addEventListener("click", () => {
+        if (!currentSongKey) return;
+        if (audioPlayer.paused) {
+          audioPlayer.play().then(() => {
+            btnTogglePlay.textContent = `❚❚ ${songs[currentSongKey].title}`;
+          }).catch(() => {});
+        } else {
+          audioPlayer.pause();
+          btnTogglePlay.textContent = `▶ ${songs[currentSongKey].title}`;
+        }
+      });
+
+      btnSwitchSong.addEventListener("click", () => {
+        switchToOtherSong();
+      });
+
+      // -------- STEP 6 & 7: QUESTION & FINALE --------
+      document.getElementById("yesBtn").addEventListener("click", () => showStep(7));
+      document.getElementById("boomBtn").addEventListener("click", launchFinale);
+
+      let thinkCount = 0;
+      const gentleLines = [
+        "Hiç sorun değil, istediğin kadar zamanın var. Ben hep buradayım. 🤍",
+        "Kalbindeki kırgınlık ne kadar sürerse sürsün seni anlamaya ve beklemeye hazırım.",
+        "Yine de bil ki bu yeni yılda senin mutlu olman benim için her şeyden önemli. ✨"
+      ];
+      document.getElementById("thinkBtn").addEventListener("click", () => {
+        thinkNote.textContent = gentleLines[thinkCount % gentleLines.length];
+        thinkCount++;
+        chime(440, 0.28);
+      });
+
+
+      // -------- CANVAS FX: Snow, Twinkling Stars, Fireworks, Hearts --------
+      const canvas = document.getElementById("fx");
+      const ctx = canvas.getContext("2d");
+      let W = 0, H = 0;
+      function resize() {
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = W;
+        canvas.height = H;
+      }
+      window.addEventListener("resize", resize);
+      resize();
+
+      const stars = Array.from({ length: 85 }, () => ({
+        x: Math.random(), y: Math.random() * 0.78,
+        r: 0.7 + Math.random() * 1.6,
+        phase: Math.random() * Math.PI * 2,
+        spd: 1.2 + Math.random() * 2.2
+      }));
+      const snow = Array.from({ length: 75 }, () => ({
+        x: Math.random() * W, y: Math.random() * H,
+        r: 1.1 + Math.random() * 3.0,
+        vy: 0.45 + Math.random() * 1.0,
+        vx: (Math.random() - 0.5) * 0.45,
+        drift: Math.random() * Math.PI * 2
+      }));
+      const particles = [];
+      const hearts = [];
+      const palette = ["#ffd166", "#ff8fab", "#fff1b8", "#c77dff", "#72efdd"];
+
+      function spawnFirework(x, y) {
+        const col = palette[Math.floor(Math.random() * palette.length)];
+        const count = 34 + Math.floor(Math.random() * 20);
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
+          const spd = 1.4 + Math.random() * 3.6;
+          particles.push({
+            x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+            alpha: 1, decay: 0.015 + Math.random() * 0.014, r: 1.6 + Math.random() * 2.2, col
+          });
+        }
+      }
+
+      function spawnHeartBurst(n = 16) {
+        for (let i = 0; i < n; i++) {
+          hearts.push({
+            x: W * (0.14 + Math.random() * 0.72),
+            y: H * (0.58 + Math.random() * 0.28),
+            vy: -(1.2 + Math.random() * 2.2),
+            vx: (Math.random() - 0.5) * 1.1,
+            size: 14 + Math.random() * 16,
+            alpha: 1,
+            emoji: Math.random() > 0.25 ? "💖" : "✨"
+          });
+        }
+      }
+
+      function launchFinale() {
+        spawnHeartBurst(22);
+        for (let i = 0; i < 6; i++) {
+          setTimeout(() => {
+            spawnFirework(W * (0.16 + Math.random() * 0.68), H * (0.12 + Math.random() * 0.34));
+            chime(560 + Math.random() * 340, 0.2);
+          }, i * 220);
+        }
+      }
+
+      setInterval(() => {
+        if (Math.random() < 0.68) {
+          spawnFirework(W * (0.15 + Math.random() * 0.7), H * (0.12 + Math.random() * 0.32));
+        }
+      }, 2900);
+
+      let t = 0;
+      function tick() {
+        t += 0.016;
+        ctx.clearRect(0, 0, W, H);
+
+        for (const s of stars) {
+          const a = 0.25 + 0.65 * Math.abs(Math.sin(t * s.spd + s.phase));
+          ctx.fillStyle = `rgba(255, 248, 225, ${a})`;
+          ctx.beginPath();
+          ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
+        for (const f of snow) {
+          f.y += f.vy;
+          f.x += f.vx + Math.sin(t + f.drift) * 0.25;
+          if (f.y > H + 8) { f.y = -8; f.x = Math.random() * W; }
+          if (f.x > W + 8) f.x = -8;
+          if (f.x < -8) f.x = W + 8;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx; p.y += p.vy; p.vy += 0.04; p.vx *= 0.985; p.alpha -= p.decay;
+          if (p.alpha <= 0) { particles.splice(i, 1); continue; }
+          ctx.save(); ctx.globalAlpha = p.alpha; ctx.fillStyle = p.col;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        }
+
+        for (let i = hearts.length - 1; i >= 0; i--) {
+          const h = hearts[i];
+          h.x += h.vx; h.y += h.vy; h.alpha -= 0.008;
+          if (h.alpha <= 0) { hearts.splice(i, 1); continue; }
+          ctx.save(); ctx.globalAlpha = h.alpha; ctx.font = `${h.size}px sans-serif`;
+          ctx.fillText(h.emoji, h.x, h.y); ctx.restore();
+        }
+
+        requestAnimationFrame(tick);
+      }
+      spawnFirework(W * 0.5, H * 0.24);
+      tick();
+
+
+      // -------- SPIDER LILY HEART ANIMATION ENGINE --------
+      const heartStage = document.getElementById("heartStage");
+      const lilyCanvas = document.getElementById("lilyCanvas");
+      const lctx = lilyCanvas.getContext("2d");
+      const openHeartBtn = document.getElementById("openHeartBtn");
+      const closeHeartBtn = document.getElementById("closeHeartBtn");
+      const toggleHeartZoom = document.getElementById("toggleHeartZoom");
+
+      let heartActive = false;
+      let heartZoom = true;
+      let heartElapsed = 0;
+      let heartLast = performance.now();
+      let LW = 0, LH = 0, LDPR = 1;
+
+      function resizeLily() {
+        LDPR = Math.min(window.devicePixelRatio || 1, 2);
+        LW = window.innerWidth;
+        LH = window.innerHeight;
+        lilyCanvas.width = Math.floor(LW * LDPR);
+        lilyCanvas.height = Math.floor(LH * LDPR);
+        lctx.setTransform(LDPR, 0, 0, LDPR, 0, 0);
+      }
+      window.addEventListener("resize", resizeLily);
+      resizeLily();
+
+      let hSeed = 13379;
+      const hRand = () => ((hSeed = (hSeed * 1664525 + 1013904223) >>> 0) / 4294967296);
+
+      function makeLilySprite(coreCol, midCol, tipCol, count) {
+        const size = 90;
+        const oc = document.createElement("canvas");
+        oc.width = oc.height = size;
+        const g = oc.getContext("2d");
+        const cx = size / 2, cy = size / 2;
+        const rg = g.createRadialGradient(cx, cy, 2, cx, cy, size * 0.48);
+        rg.addColorStop(0, coreCol);
+        rg.addColorStop(0.55, midCol);
+        rg.addColorStop(1, "rgba(0,0,0,0)");
+        g.fillStyle = rg;
+        g.beginPath(); g.arc(cx, cy, size * 0.48, 0, Math.PI * 2); g.fill();
+        for (let i = 0; i < count; i++) {
+          const ang = (i / count) * Math.PI * 2 + (hRand() - 0.5) * 0.25;
+          const len = size * (0.28 + hRand() * 0.19);
+          const curve = (hRand() - 0.5) * 0.55;
+          g.save(); g.translate(cx, cy); g.rotate(ang);
+          g.strokeStyle = i % 3 === 0 ? tipCol : midCol;
+          g.lineWidth = 1.5 + hRand() * 1.4;
+          g.beginPath(); g.moveTo(0, 0);
+          g.quadraticCurveTo(len * 0.55, len * curve, len, -len * 0.12); g.stroke();
+          g.fillStyle = tipCol;
+          g.beginPath(); g.arc(len, -len * 0.12, 1.3, 0, Math.PI * 2); g.fill();
+          g.restore();
+        }
+        return oc;
+      }
+
+      const HS_BRIGHT_RED = makeLilySprite("rgba(255,48,58,0.95)", "rgba(215,18,38,0.82)", "rgba(255,140,120,0.95)", 16);
+      const HS_DEEP_RED   = makeLilySprite("rgba(165,14,34,0.92)", "rgba(108,8,24,0.78)",  "rgba(220,45,65,0.85)", 14);
+      const HS_BURGUNDY   = makeLilySprite("rgba(95,12,38,0.88)",  "rgba(58,8,26,0.72)",   "rgba(155,32,78,0.75)", 12);
+      const HS_PURPLE     = makeLilySprite("rgba(175,65,195,0.92)","rgba(108,28,138,0.80)","rgba(225,135,240,0.9)", 15);
+      const HS_DARK_PURP  = makeLilySprite("rgba(110,32,145,0.90)","rgba(60,16,90,0.78)",  "rgba(165,78,200,0.8)", 14);
+
+      const hPoints = [];
+      function addHLobe(cx, cy, cz, rx, ry, rz, count, mode) {
+        for (let i = 0; i < count; i++) {
+          const u = hRand() * Math.PI * 2;
+          const v = Math.acos(2 * hRand() - 1);
+          const rr = 0.72 + Math.pow(hRand(), 0.45) * 0.34;
+          const x = cx + Math.sin(v) * Math.cos(u) * rx * rr;
+          const y = cy + Math.cos(v) * ry * rr;
+          const z = cz + Math.sin(v) * Math.sin(u) * rz * rr;
+          let spr = HS_DEEP_RED;
+          if (mode === "purple") spr = z > -0.05 ? HS_PURPLE : HS_DARK_PURP;
+          else if (mode === "main") {
+            if (x < 0.08 && y > -0.2 && y < 0.38 && z > 0.05) spr = HS_BRIGHT_RED;
+            else if (z > -0.08) spr = hRand() > 0.45 ? HS_DEEP_RED : HS_BRIGHT_RED;
+            else spr = HS_BURGUNDY;
+          } else spr = z > 0 ? HS_DEEP_RED : HS_BURGUNDY;
+          hPoints.push({ x, y, z, spr, size: 0.14 + hRand() * 0.14, rot: hRand() * Math.PI * 2, phase: hRand() * Math.PI * 2 });
+        }
+      }
+      addHLobe(0.32, -0.34, 0.05, 0.34, 0.32, 0.28, 150, "purple");
+      addHLobe(-0.22, -0.30, -0.06, 0.26, 0.24, 0.24, 85, "purple");
+      addHLobe(-0.08, 0.06, 0.06, 0.56, 0.52, 0.44, 290, "main");
+      addHLobe(0.24, 0.20, -0.02, 0.38, 0.42, 0.34, 130, "main");
+      addHLobe(0.18, 0.62, 0.02, 0.30, 0.38, 0.26, 110, "apex");
+      addHLobe(0.24, 0.90, 0.0, 0.15, 0.20, 0.15, 40, "apex");
+
+      const hStamens = [];
+      for (let i = 0; i < 140; i++) {
+        const a = (i / 140) * Math.PI * 2 + (hRand() - 0.5) * 0.22;
+        const spread = 0.2 + Math.pow(hRand(), 0.72) * 0.95;
+        hStamens.push({ a, spread, h: 0.48 + hRand() * 0.56, curve: 0.16 + spread * 0.42, phase: hRand() * Math.PI * 2, bright: hRand() > 0.25, gold: hRand() > 0.72 });
+      }
+
+      const hTunnel = [];
+      for (let i = 0; i < 110; i++) {
+        hTunnel.push({ a: hRand() * Math.PI * 2, r: 0.28 + hRand() * 0.95, z: hRand(), size: 0.45 + hRand() * 0.7, rot: hRand() * Math.PI * 2, spr: hRand() > 0.2 ? HS_DEEP_RED : (hRand() > 0.5 ? HS_BRIGHT_RED : HS_PURPLE) });
+      }
+
+      const hPulse = (dt) => { const m = ((dt % 1) + 1) % 1; return Math.exp(-Math.pow((m - 0.08) / 0.052, 2)); };
+      const hBeat = (t) => hPulse(t - 0.12) + 0.5 * hPulse(t - 0.36);
+
+      function drawHCrown(cx, cy, scale, t, b, alpha) {
+        if (alpha <= 0.01) return;
+        const baseY = cy - scale * 0.52;
+        lctx.save(); lctx.globalAlpha = alpha;
+        const halo = lctx.createRadialGradient(cx, baseY - scale * 0.06, scale * 0.04, cx, baseY - scale * 0.06, scale * 0.72);
+        halo.addColorStop(0, "rgba(135, 200, 255, 0.85)");
+        halo.addColorStop(0.35, "rgba(42, 118, 255, 0.52)");
+        halo.addColorStop(1, "rgba(0,0,0,0)");
+        lctx.fillStyle = halo; lctx.beginPath(); lctx.arc(cx, baseY - scale * 0.06, scale * 0.72, 0, Math.PI * 2); lctx.fill();
+        for (let i = 0; i < hStamens.length; i++) {
+          const st = hStamens[i];
+          const sway = Math.sin(t * 1.3 + st.phase) * 0.035;
+          const dx = Math.cos(st.a) * st.spread, dz = Math.sin(st.a);
+          const x0 = cx + dx * scale * 0.2, y0 = baseY + dz * scale * 0.04;
+          const h = scale * (st.h + b * 0.04);
+          const x1 = cx + (dx * (0.28 + st.curve) + sway) * scale, y1 = baseY - h;
+          lctx.strokeStyle = `hsla(${204 + (st.bright ? 10 : 20)}, 100%, ${st.bright ? 72 : 58}%, ${0.38 + (dz + 1) * 0.24})`;
+          lctx.lineWidth = Math.max(0.85, scale * 0.0065);
+          lctx.beginPath(); lctx.moveTo(x0, y0);
+          lctx.quadraticCurveTo(cx + dx * scale * 0.16, baseY - h * 0.62, x1, y1); lctx.stroke();
+          lctx.fillStyle = st.gold ? "rgba(255,228,150,0.92)" : "rgba(215,242,255,0.95)";
+          lctx.beginPath(); lctx.arc(x1, y1, Math.max(1.1, scale * 0.009), 0, Math.PI * 2); lctx.fill();
+        }
+        lctx.restore();
+      }
+
+      function drawHBurst(cx, cy, r, t, alpha) {
+        if (alpha <= 0.01) return;
+        lctx.save(); lctx.globalAlpha = alpha; lctx.translate(cx, cy);
+        const g = lctx.createRadialGradient(0, 0, r * 0.02, 0, 0, r * 1.15);
+        g.addColorStop(0, "rgba(225, 245, 255, 0.96)");
+        g.addColorStop(0.2, "rgba(65, 145, 255, 0.8)");
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        lctx.fillStyle = g; lctx.beginPath(); lctx.arc(0, 0, r * 1.15, 0, Math.PI * 2); lctx.fill();
+        for (let i = 0; i < 84; i++) {
+          const ang = (i / 84) * Math.PI * 2 + t * 0.18;
+          const len = r * (0.62 + 0.34 * Math.sin(i * 5.7 + t * 0.9));
+          const bend = Math.sin(i * 2.1) * r * 0.14;
+          lctx.save(); lctx.rotate(ang);
+          lctx.strokeStyle = i % 2 === 0 ? "rgba(110, 185, 255, 0.88)" : "rgba(45, 115, 255, 0.72)";
+          lctx.lineWidth = Math.max(1.1, r * 0.016);
+          lctx.beginPath(); lctx.moveTo(r * 0.05, 0);
+          lctx.quadraticCurveTo(len * 0.55, bend, len, bend * 0.3); lctx.stroke();
+          lctx.fillStyle = i % 4 === 0 ? "rgba(255,210,95,0.95)" : "rgba(220,244,255,0.95)";
+          lctx.beginPath(); lctx.arc(len, bend * 0.3, Math.max(1.3, r * 0.014), 0, Math.PI * 2); lctx.fill();
+          lctx.restore();
+        }
+        lctx.restore();
+      }
+
+      function drawHBody(cx, cy, scale, t, b, bright, alpha) {
+        if (alpha <= 0.01) return;
+        const rotY = Math.sin(t * 0.52) * 0.2;
+        const cR = Math.cos(rotY), sR = Math.sin(rotY);
+        const proj = [];
+        for (let i = 0; i < hPoints.length; i++) {
+          const p = hPoints[i];
+          const rx = p.x * cR - p.z * sR, rz = p.x * sR + p.z * cR;
+          const persp = 2.4 / (2.4 - rz);
+          proj.push({ sx: cx + rx * scale * persp, sy: cy + p.y * scale * persp, rz, sz: p.size * scale * persp * 2.15, spr: p.spr, rot: p.rot + Math.sin(t + p.phase) * 0.06 });
+        }
+        proj.sort((a, b2) => a.rz - b2.rz);
+        lctx.save();
+        for (let i = 0; i < proj.length; i++) {
+          const pt = proj[i];
+          lctx.globalAlpha = alpha * Math.min(1, 0.18 + bright * 0.82);
+          lctx.save(); lctx.translate(pt.sx, pt.sy); lctx.rotate(pt.rot);
+          lctx.drawImage(pt.spr, -pt.sz / 2, -pt.sz / 2, pt.sz, pt.sz); lctx.restore();
+        }
+        lctx.restore();
+      }
+
+      function heartLoop(now) {
+        if (!heartActive) return;
+        const dt = Math.min(0.05, (now - heartLast) / 1000);
+        heartLast = now;
+        heartElapsed += dt;
+        const t = heartElapsed, b = hBeat(t);
+        const cx = LW * 0.5, cy = LH * 0.44;
+        const baseScale = Math.min(LW * 0.44, LH * 0.29);
+        lctx.fillStyle = "#020204";
+        lctx.fillRect(0, 0, LW, LH);
+
+        const cycle = heartZoom ? (t % 10.5) : 1.0;
+        if (cycle < 3.2) {
+          const sc = baseScale * (1 + b * 0.065);
+          drawHCrown(cx, cy, sc, t, b, 1);
+          drawHBody(cx, cy + sc * 0.05, sc, t, b, 1, 1);
+        } else if (cycle < 4.8) {
+          const p = (cycle - 3.2) / 1.6, ease = p * p * (3 - 2 * p);
+          const sc = baseScale * (1 + ease * 1.55) * (1 + b * 0.06);
+          drawHBody(cx, cy + ease * LH * 0.36, sc, t, b, 1, Math.max(0, 1 - ease * 1.45));
+          drawHCrown(cx, cy + ease * LH * 0.1, sc, t, b, Math.max(0, 1 - ease * 1.2));
+          drawHBurst(cx, cy, Math.min(LW, LH) * (0.24 + ease * 0.52), t, Math.sin(p * Math.PI));
+        } else if (cycle < 7.5) {
+          const p = (cycle - 4.8) / 2.7;
+          const ta = Math.sin(p * Math.PI * 0.95);
+          for (let i = 0; i < hTunnel.length; i++) {
+            const tl = hTunnel[i];
+            const z = (tl.z + p * 1.6) % 1;
+            const dist = Math.pow(z, 1.8) * Math.max(LW, LH) * 0.88;
+            const ls = (22 + z * 110) * tl.size;
+            lctx.save(); lctx.globalAlpha = ta * Math.min(1, z * 1.4) * 0.85;
+            lctx.translate(cx + Math.cos(tl.a) * dist * tl.r, cy + Math.sin(tl.a) * dist * tl.r);
+            lctx.rotate(tl.rot + p * 0.4);
+            lctx.drawImage(tl.spr, -ls / 2, -ls / 2, ls, ls); lctx.restore();
+          }
+          drawHBurst(cx, cy, 10 + Math.pow(p, 2.2) * (Math.min(LW, LH) * 0.16), t, Math.min(1, 0.55 + p * 0.45));
+        } else {
+          const p = (cycle - 7.5) / 3.0, ease = 1 - Math.pow(1 - p, 2.2);
+          const sc = baseScale * (0.48 + ease * 0.52) * (1 + b * 0.065);
+          drawHCrown(cx, cy, sc, t, b, 0.72 + ease * 0.28);
+          drawHBody(cx, cy + sc * 0.05, sc, t, b, 0.14 + ease * 0.86, 0.78 + ease * 0.22);
+        }
+        requestAnimationFrame(heartLoop);
+      }
+
+      if (openHeartBtn) {
+        openHeartBtn.addEventListener("click", () => {
+          heartStage.classList.add("open");
+          heartActive = true;
+          heartLast = performance.now();
+          resizeLily();
+          requestAnimationFrame(heartLoop);
+          chime(660, 0.28);
+        });
+      }
+      if (closeHeartBtn) {
+        closeHeartBtn.addEventListener("click", () => {
+          heartActive = false;
+          heartStage.classList.remove("open");
+        });
+      }
+      if (toggleHeartZoom) {
+        toggleHeartZoom.addEventListener("click", () => {
+          heartZoom = !heartZoom;
+          toggleHeartZoom.textContent = heartZoom ? "Zoom: Açık" : "Zoom: Sabit";
+        });
+      }
+
+      // PWA install prompt & Service Worker
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      }
+      let deferredPrompt = null;
+      const installPwaBtn = document.getElementById("installPwaBtn");
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (installPwaBtn) installPwaBtn.style.display = "inline-flex";
+      });
+      if (installPwaBtn) {
+        installPwaBtn.addEventListener("click", async () => {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          installPwaBtn.style.display = "none";
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
